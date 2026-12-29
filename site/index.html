@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Suivi Jutge Dredd</title>
+<meta name="claude:search" content="Tableau de suivi en français des annonces sportives du compte X @JoelJutgeDredd : propositions, prédictions, vérification des faits et échéances. On filtre par sport et verdict, on cherche, on ajoute des tweets et on copie le JSON. Frise verte façon terrain de rugby. Fact-checking, tracker de prédictions.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="band pitch"><div class="in">
+<h1>Jutge Dredd : ce qu'il annonce, ce qui arrive</h1>
+<p>Les idées sportives de <a href="https://x.com/JoelJutgeDredd">@JoelJutgeDredd</a>, confrontées aux faits.</p>
+<div id="figs"></div>
+<h2>Les échéances à surveiller</h2>
+<div id="time"></div>
+<p class="key"><i class="k a"></i>tweet daté <i class="k e"></i>fait marquant <i class="k d"></i>échéance</p>
+</div></header>
+<main class="band"><div class="in">
+<h2>Les annonces</h2>
+<div class="tools"><label>Rechercher<input id="q" type="search" placeholder="Top 14, UEFA…"></label>
+<label>Sport<select id="sport"></select></label><label>Verdict<select id="verdict"></select></label>
+<label>Trier<select id="tri"><option value="v">Par verdict</option><option value="d">Plus récentes</option><option value="e">Échéance proche</option></select></label></div>
+<p id="count" role="status"></p><div id="list"></div>
+</div></main>
+<section class="band edit"><div class="in">
+<h2 id="ft">Ajouter une annonce</h2>
+<p>Collez le lien d'un tweet : sa date exacte est calculée à partir de son numéro, sans interroger X. C'est la preuve d'antériorité.</p>
+<form id="form"><input type="hidden" id="f-id">
+<label class="w">Lien du tweet<input id="f-url" type="url" required placeholder="https://x.com/JoelJutgeDredd/status/…"></label>
+<p id="when" class="w" role="status"></p>
+<label class="w">Annonce résumée<input id="f-titre" required maxlength="160"></label>
+<label>Sport<input id="f-sport" list="sports" required><datalist id="sports"></datalist></label>
+<label>Nature<select id="f-type"><option>Prédiction</option><option>Proposition</option><option>Critique</option><option>Affirmation</option><option>Hypothèse</option></select></label>
+<label>Verdict<select id="f-verdict"></select></label>
+<label>Date du fait marquant<input id="f-evenement" type="text" placeholder="2027, 2027-04 ou 2027-04-15" pattern="\d{4}(-\d{2}(-\d{2})?)?"></label>
+<label>Échéance<input id="f-echeance" type="text" placeholder="2031 ou 2031-10-03" pattern="\d{4}(-\d{2}(-\d{2})?)?"></label>
+<label class="w">Constat<textarea id="f-constat" rows="4"></textarea></label>
+<label class="w">Sources, un lien par ligne<textarea id="f-sources" rows="3"></textarea></label>
+<div class="w btns"><button>Enregistrer</button><button type="reset" class="alt">Vider</button></div></form>
+<h3>Publier vos ajouts</h3>
+<p>Vos ajouts restent dans ce navigateur. Pour les mettre en ligne, copiez le JSON et remplacez <code>annonces.json</code> sur le serveur.</p>
+<div class="btns"><button id="copy" type="button">Copier le JSON</button><button id="drop" type="button" class="alt">Abandonner mes brouillons</button></div>
+<p id="msg" role="status"></p><textarea id="out" rows="6" readonly hidden aria-label="JSON à copier"></textarea>
+</div></section>
+<footer class="band"><div class="in"><h2>Comment lire les verdicts</h2>
+<p><b>Réalisé</b> et <b>en partie</b> jugent l'événement, pas le don de prédiction. Une annonce ne compte comme <b>anticipée</b> que si un tweet daté précède le fait marquant.</p>
+<p><b>Humour</b> signale une plaisanterie probable, à ne pas prendre au premier degré.</p>
+<p id="maj"></p><p>Site indépendant, sans lien avec le compte suivi. Il ne traite que de ses positions publiques sur le sport.</p></div></footer>
+<script src="app.js"></script></body></html>

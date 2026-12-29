@@ -1,0 +1,22 @@
+# A adapter : le chemin /srv/suivi, le nom de domaine et le reseau Traefik.
+services:
+  suivi-jd:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /srv/suivi/site:/usr/share/nginx/html:ro
+      - /srv/suivi/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [traefik]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.suivi-jd.rule=Host(`suivi.example.com`)
+      - traefik.http.routers.suivi-jd.entrypoints=websecure
+      - traefik.http.routers.suivi-jd.tls=true
+      - traefik.http.services.suivi-jd.loadbalancer.server.port=8080
+networks:
+  traefik:
+    external: true
